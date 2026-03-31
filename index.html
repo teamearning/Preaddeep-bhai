@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wingo Analyst</title>
+<title>Web Loader</title>
 
 <style>
-body{
+html,body{
 margin:0;
+padding:0;
+height:100%;
+width:100%;
 background:#000;
+overflow:hidden;
 }
 
-iframe{
+#webview{
+position:fixed;
+top:0;
+left:0;
 width:100%;
-height:100vh;
+height:100%;
 border:none;
 }
 </style>
@@ -20,19 +28,12 @@ border:none;
 
 <body>
 
-<iframe id="webframe" src="http://wingoanalyst.com/#/"></iframe>
-
-<script>
-const frame = document.getElementById("webframe");
-
-// force all links inside iframe to open in same iframe
-frame.onload = function() {
-  const links = frame.contentWindow.document.querySelectorAll("a");
-  links.forEach(link=>{
-    link.setAttribute("target","_self");
-  });
-};
-</script>
+<iframe 
+id="webview"
+src="http://wingoanalyst.com/#/"
+allowfullscreen
+sandbox="allow-same-origin allow-scripts allow-forms allow-popups">
+</iframe>
 
 </body>
 </html>
