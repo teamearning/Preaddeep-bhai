@@ -1,90 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wingo Analyst Loader</title>
+<title>Wingo Analyst</title>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial;
-}
-
 body{
+margin:0;
 background:#000;
-overflow:hidden;
 }
 
-/* top bar */
-.topbar{
-position:fixed;
-top:0;
-left:0;
+iframe{
 width:100%;
-height:45px;
-background:#111;
-color:#00ffcc;
-display:flex;
-align-items:center;
-padding-left:15px;
-font-weight:bold;
-z-index:999;
-box-shadow:0 0 10px #00ffcc;
-}
-
-/* iframe container */
-.frame{
-position:absolute;
-top:45px;
-left:0;
-width:100%;
-height:calc(100vh - 45px);
+height:100vh;
 border:none;
-}
-
-/* loading screen */
-.loader{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:#000;
-display:flex;
-justify-content:center;
-align-items:center;
-color:#00ffcc;
-font-size:20px;
-z-index:1000;
-animation:pulse 1s infinite;
-}
-
-@keyframes pulse{
-0%{opacity:0.3;}
-50%{opacity:1;}
-100%{opacity:0.3;}
 }
 </style>
 </head>
 
 <body>
 
-<div class="loader" id="loader">
-Loading Wingo Analyst...
-</div>
+<iframe id="webframe" src="http://wingoanalyst.com/#/"></iframe>
 
-<div class="topbar">
-WINGO ANALYST PANEL
-</div>
+<script>
+const frame = document.getElementById("webframe");
 
-<iframe 
-class="frame"
-src="http://wingoanalyst.com/#/"
-onload="document.getElementById('loader').style.display='none'">
-</iframe>
+// force all links inside iframe to open in same iframe
+frame.onload = function() {
+  const links = frame.contentWindow.document.querySelectorAll("a");
+  links.forEach(link=>{
+    link.setAttribute("target","_self");
+  });
+};
+</script>
 
 </body>
 </html>
